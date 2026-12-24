@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giro dei Presepi Talamona</title>
+<meta name="description" content="La tua guida ai 15 presepi di Talamona: mappa e storie. Non è una pubblicazione ufficiale. Your guide to the 15 presepi (nativity scenes) of Talamona: map and stories. Not an official publication.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Giro dei Presepi Talamona">
+<meta property="og:title" content="Giro dei Presepi Talamona">
+<meta property="og:description" content="La tua guida ai 15 presepi di Talamona: mappa e storie. Non è una pubblicazione ufficiale. Your guide to the 15 presepi (nativity scenes) of Talamona: map and stories. Not an official publication.">
+<meta property="og:image" content="https://dovidio-fein.github.io/giro-dei-presepi-talamona-app/icons/icon-512.png">
+<meta property="og:url" content="https://dovidio-fein.github.io/giro-dei-presepi-talamona-app/">
+<meta property="og:locale" content="it_IT"><meta property="og:locale:alternate" content="en_US">
+<meta name="theme-color" content="#1f5d4c" id="metaTheme">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">   <!-- while the Pro Loco Talamona has not yet agreed: ask search engines not to list the app. Remove this line (and rebuild) once they have. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Giro Presepi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!--
+  Giro dei Presepi Talamona: an installable web app (a small folder of files: page, script, style, data, photos, icons, service worker).
+  Made by Dovid Fein and Manuela Barbieri. Source and build scripts are kept privately by the authors.
+
+  Map data (c) OpenStreetMap contributors, available under the Open Database License (ODbL). The street network and the
+  water outlines drawn here are extracted from that data. Heights (contour lines): EU-DEM v1.1, Copernicus program.
+  The list of presepi, their descriptions and their photos are taken from the brochure "I Presepi delle Contrade"
+  (37th edition, Pro Loco Talamona). Unofficial. The English text is a translation made for this app.
+-->
+<script>
+/* The app opens in the language chosen last time, or in Italian. ?lang=en or ?lang=it overrides. This runs before the first paint (and the
+   same rule is in app.js), so the English fallback text in the markup never flashes.
+   If app.js has not started after 8 seconds (a very slow connection), or a script has failed and 1.5 seconds have passed, a notice in Italian and
+   English is shown. The notice goes away by itself if the app starts after all (app.js removes the class "broken" when it is ready).
+   From a failed state the notice's own code asks a waiting new version of the app to take over, then reloads once: a visitor stuck on a broken release
+   reaches the fixed one without closing every tab. */
+(function () {
+  var d = document.documentElement, m = /[?&]lang=(en|it)\b/.exec(location.search), l = m ? m[1] : null;
+  if (!l) { try { l = localStorage.getItem('gdp.lang'); } catch (e) { /* storage blocked */ } }
+  d.lang = (l === 'en' || l === 'it') ? l : 'it'; d.className = 'js';
+  /* the colors: the phone's setting, unless the visitor chose light or dark on the Info tab; set here so that no light flash comes first */
+  var th = null; try { th = localStorage.getItem('gdp.theme'); } catch (e) { /* storage blocked */ }
+  var dark = th === 'dark' || (th !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  d.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var mt = document.getElementById('metaTheme'); if (mt) mt.setAttribute('content', dark ? '#123a2f' : '#1f5d4c');
+  var timer = 0;
+  function ready() { return /\bready\b/.test(d.className); }
+  function fail() {
+    if (ready()) return;
+    if (!/\bbroken\b/.test(d.className)) d.className += ' broken';
+    var el = document.getElementById('failDetail'); if (el) el.textContent = window.gdpFail || '';
+    recover();
+  }
+  function schedule(ms) { clearTimeout(timer); timer = setTimeout(fail, ms); }
+  function recover() {
+    try {
+      if (!navigator.serviceWorker || sessionStorage.getItem('gdp.recovered')) return;
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (!reg) return;
+        var go = function (w) {
+          try { sessionStorage.setItem('gdp.recovered', '1'); } catch (e) { /* ignore */ }
+          navigator.serviceWorker.addEventListener('controllerchange', function () { location.reload(); });
+          w.postMessage('skip-waiting');
+        };
+        reg.update().catch(function () { /* offline */ });
+        var tries = 0;                                           // the fixed version may still be installing: look for it for a while
+        (function look() {
+          if (reg.waiting) { go(reg.waiting); return; }
+          if (++tries < 25) setTimeout(look, 800);
+        })();
+      });
+    } catch (e) { /* no service worker here */ }
+  }
+  window.addEventListener('error', function (e) {
+    if (!window.gdpFail) window.gdpFail = ((e.error && e.error.message) || e.message || 'error') + (e.lineno ? ' (line ' + e.lineno + ')' : '');
+    schedule(1500);
+  });
+  document.addEventListener('click', function (e) { if (e.target && e.target.id === 'failReload') location.reload(); });
+  schedule(8000);
+})();
+</script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <h1 data-i18n="title">Giro dei Presepi Talamona</h1>
+    <div class="langbox"><label class="sr-only" for="lang" data-i18n="langLabel">Language / Lingua</label>
+      <select id="lang"><option value="it">Italiano</option><option value="en">English</option></select></div>
+  </header>
+  <div class="updatebar" id="updateBar" hidden>
+    <span data-i18n="updateText">A new version of the app is ready.</span>
+    <button type="button" class="btn small" id="updateBtn" data-i18n="updateBtn">Update</button>
+  </div>
+
+  <div class="installbar" id="installBar" hidden>
+    <p id="installBarText"></p>
+    <div class="installbtns">
+      <button type="button" class="btn small visit" id="installBarGo"></button>
+      <button type="button" class="btn small" id="installBarNo" data-i18n="notNow">Not now</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <noscript><section class="card notice">
+      <p lang="it"><b>Quest’app ha bisogno di JavaScript</b> per mostrare la mappa. Aprila dal suo indirizzo web con Safari o Chrome.</p>
+      <p lang="en"><b>This app needs JavaScript</b> to show the map. Please open it from its web address in Safari or Chrome.</p>
+    </section></noscript>
+    <p class="loading" id="loadingNote"><span lang="it">Caricamento…</span><span lang="en">Loading…</span></p>
+    <section class="card notice" id="failBox" aria-live="polite">
+      <p lang="it"><b>L’app non è ancora partita.</b> Se la connessione è lenta, aspetta qualche secondo; altrimenti ricarica la pagina, oppure aprila con un Safari o un Chrome aggiornato.</p>
+      <p lang="en"><b>The app has not started yet.</b> If the connection is slow, wait a few seconds; otherwise reload the page, or open it in an up-to-date Safari or Chrome.</p>
+      <p><button type="button" class="btn primary" id="failReload">Ricarica / Reload</button></p>
+      <p class="small" id="failDetail"></p>
+    </section>
+
+    <section class="view" id="viewMap" aria-labelledby="mapHeading">
+      <h2 class="sr-only" id="mapHeading" data-i18n="viewMapHeading">Map of the presepi</h2>
+      <div class="mapbox" id="mapbox" tabindex="0" role="group" data-i18n-aria="mapBoxLabel" aria-label="Map of Talamona. Press plus or minus to zoom, the arrow keys to move.">
+        <div class="viewtools mapctl" role="group" data-i18n-aria="mapViewLabel" aria-label="Map view">
+          <button type="button" class="btn small" id="vAll" data-i18n="viewAll">Whole map</button>
+          <button type="button" class="btn small" id="vCenter" data-i18n="viewCenter">Town center</button>
+          <p class="maphint" id="mapHint" data-i18n="mapHint">Click a star to read about the presepe.</p>
+        </div>
+        <div class="locbox mapctl" id="locBox" data-state="idle">
+          <div class="locstatus" id="locStatus" hidden>
+            <p><span id="locText" role="status"></span> <span id="locAcc"></span></p>
+          </div>
+          <div class="locrow">
+            <button type="button" class="btn locbtn" id="locBtn" aria-pressed="false">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.500"/><circle cx="12" cy="12" r="7.500"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              <span id="locBtnText" data-i18n="locShow">Show my position</span></button>
+            <button type="button" class="btn locbtn locstop" id="locStop" data-i18n="locStop" hidden>Hide my position</button>
+          </div>
+        </div>
+        <div class="pickmenu mapctl" id="pickMenu" role="group" data-i18n-aria="pickMenuLabel" aria-label="Which presepe did you mean?" hidden></div>
+        <div class="mapzoom mapctl" role="group" data-i18n-aria="mapZoomLabel" aria-label="Zoom">
+          <button type="button" class="zbtn" id="zin" data-i18n-aria="zoomIn" aria-label="Zoom in">+</button>
+          <button type="button" class="zbtn" id="zout" data-i18n-aria="zoomOut" aria-label="Zoom out">−</button>
+        </div>
+        <p class="mapattr" id="mapAttr" data-i18n="mapAttr">© OpenStreetMap contributors</p>
+        <svg id="mapBack" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect id="bg" x="0" y="0" width="100%" height="100%" fill="#f1eee3"></rect>
+          <g id="world">
+            <g id="bands"></g><g id="contours" fill="none"></g><g id="water"></g><g id="streets" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="fade" pointer-events="none" aria-hidden="true"></g>
+          </g>
+        </svg>
+        <svg id="map" xmlns="http://www.w3.org/2000/svg" role="group" data-i18n-aria="mapAlt" aria-label="Map of Talamona with the 15 presepi marked by numbered stars. Click a star to read about the presepe.">
+          <g id="labels" aria-hidden="true"></g>
+          <g id="pins"></g>
+          <g id="you" style="display:none" pointer-events="none" aria-hidden="true"><circle id="youAcc" class="acc" r="0"/><circle class="ring" r="11"/><circle class="dot" r="7.500"/></g>
+          <g class="scalebar" id="scalebar" aria-hidden="true"><path id="sbLine" d=""/><text id="sbText" x="0" y="0"></text></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="view scroll" id="viewList" hidden aria-labelledby="listHeading">
+      <div class="pad">
+        <h2 id="listHeading" tabindex="-1" data-i18n="listTitle">The 15 presepi</h2>
+        <p class="hint" data-i18n="listHint">Click a presepe to read its story.</p>
+        <div class="progressbox" id="progressBox">
+          <p class="progresstext" id="progressText"></p>
+          <progress id="progressBar" max="15" value="0" aria-hidden="true"></progress>
+          <button type="button" class="btn small" id="resetBtn" data-i18n="restart" hidden>Start over</button>
+        </div>
+        <p class="edition" id="storeWarn" data-i18n="storeWarn" hidden>Your marks cannot be saved on this phone, so they will be lost when you close the app.</p>
+        <p class="edition" id="editionNote" hidden></p>
+        <div class="listtools">
+          <button type="button" class="btn" id="nearestBtn" data-i18n="nearestBtn">Nearest unvisited presepe</button>
+          <div class="seg" id="sortBox" role="group" data-i18n-aria="sortLabel" aria-label="Order" hidden>
+            <button type="button" class="btn small" data-sort="number" aria-pressed="true" data-i18n="sortNumber">By number</button>
+            <button type="button" class="btn small" data-sort="distance" aria-pressed="false" data-i18n="sortDistance">By distance</button>
+          </div>
+        </div>
+        <p class="hint" id="listLoc" role="status" hidden></p>
+        <ul class="plist" id="plist"></ul>
+      </div>
+    </section>
+
+    <section class="view scroll" id="viewInfo" hidden aria-labelledby="infoHeading">
+      <div class="pad">
+        <h2 id="infoHeading" tabindex="-1" data-i18n="infoTitle">About this app</h2>
+        <p data-i18n="aboutText">Giro dei Presepi Talamona is a guide for visiting the 15 presepi (nativity scenes) of “I Presepi delle Contrade” in Talamona: find them on the map and read their stories.</p>
+        <p class="unofficial" data-i18n="unofficialNote">This app is not an official publication of the Pro Loco Talamona. The photos and texts come from the brochure “I Presepi delle Contrade”.</p>
+        <p class="small" data-i18n="timeRule">Walking times: 4 km/h, plus 10 minutes for every 100 m climbed. They are estimates.</p>
+        <p class="edition" id="editionNote2" hidden></p>
+        <h3 id="installTitle" tabindex="-1" data-i18n="installTitle">Install the app</h3>
+        <p id="installWhy" data-i18n="installWhy">Put the app on your home screen: it opens full screen and keeps the presepi you marked safe.</p>
+        <p id="installDone" hidden data-i18n="installDone">The app is installed on this phone.</p>
+        <button type="button" class="btn visit" id="installBtn" hidden data-i18n="installBtn">Install</button>
+        <ol class="steps" id="installIos" hidden>
+          <li><span data-i18n="iosStep1">Press the Share button (the square with an arrow pointing up).</span> <svg class="ico shareico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></li>
+          <li data-i18n="iosStep2">Scroll down and choose “Add to Home Screen”.</li>
+          <li data-i18n="iosStep3">Press “Add”. The app appears on your home screen.</li>
+        </ol>
+        <p id="installIosNote" hidden data-i18n="iosNote">Install the app first, then mark the presepi you visit: that keeps your marks safe.</p>
+        <p id="installGeneric" hidden data-i18n="installGeneric">Open your browser’s menu and choose “Install app” or “Add to Home screen”.</p>
+        <h3 data-i18n="themeTitle">Appearance</h3>
+        <div class="seg" id="themeBox" role="group" data-i18n-aria="themeTitle" aria-label="Appearance">
+          <button type="button" class="btn small" data-mode="auto" aria-pressed="true" data-i18n="themeAuto">Automatic</button>
+          <button type="button" class="btn small" data-mode="light" aria-pressed="false" data-i18n="themeLight">Light</button>
+          <button type="button" class="btn small" data-mode="dark" aria-pressed="false" data-i18n="themeDark">Dark</button>
+        </div>
+        <p class="small" data-i18n="themeNote">Automatic follows your phone’s setting.</p>
+        <h3 data-i18n="privacyTitle">Your privacy</h3>
+        <p data-i18n="privacyText">Your position stays on your phone: the app does not send it to anyone and does not save it. The only things it keeps, on your phone only, are your settings (such as the language) and the presepi you mark as visited. When you press Directions, the destination (a presepe) is handed to your phone’s maps app (Apple Maps or Google Maps). No account is needed.</p>
+        <div class="card">
+          <h3 data-i18n="gameTitle">Can you catch Santa?</h3>
+          <p data-i18n="gameText">A short game about the shortest round trip through the 15 presepi. It opens in a new tab.</p>
+          <a class="btn primary" id="gameLink" href="https://dovidio-fein.github.io/giro-dei-presepi-talamona/" target="_blank" rel="noopener" data-i18n="gameBtn">Play the game</a>
+          <p class="small" id="needsNet" hidden data-i18n="needsNet">This needs an internet connection.</p>
+        </div>
+        <h3 data-i18n="creditsTitle">Credits</h3>
+        <p class="small" data-i18n="dataCredit">Map data © OpenStreetMap contributors (ODbL). Heights: EU-DEM v1.1, Copernicus program. The list of presepi, the descriptions, and the photos come from the brochure “I Presepi delle Contrade” (37th edition, 19 December 2026 to 6 January 2027, Pro Loco Talamona); this app is not an official publication and the English text is a translation.</p>
+        <footer class="credit">
+          <hr>
+          <p id="creditLine">Made by <b>Dovid Fein</b> and <b>Manuela Barbieri</b>.</p>
+          <p class="version" id="versionLine"></p>
+        </footer>
+      </div>
+    </section>
+
+    <section class="sheet" id="sheet" hidden tabindex="-1" aria-labelledby="sheetTitle">
+      <button type="button" class="sheetclose" id="sheetClose" data-i18n-aria="close" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <p class="num" id="sheetNum"></p>
+      <h2 id="sheetTitle"></h2>
+      <p class="addr" id="sheetAddr"></p>
+      <p><span class="status" id="sheetStatus"></span> <span class="status now" id="sheetNow" hidden></span></p>
+      <p class="distline" id="sheetDist" hidden></p>
+      <div class="sheetbtns">
+        <button type="button" class="btn visit" id="sheetVisit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span id="sheetVisitText"></span></button>
+        <a class="btn" id="sheetGo" target="_blank" rel="noopener" data-i18n="directions">Directions</a>
+        <button type="button" class="btn" id="sheetShow" data-i18n="sheetShow">Show on map</button>
+      </div>
+      <p class="small" id="sheetNet" hidden data-i18n="dirsOffline">Without a connection, directions may not open.</p>
+      <figure class="photo"><img id="sheetPhoto" alt="" width="440" height="330"><figcaption data-i18n="photoCredit">Photo from the brochure “I Presepi delle Contrade” (Pro Loco Talamona)</figcaption></figure>
+      <p class="story" id="sheetStory"></p>
+      <p class="small" data-i18n="storyNote">The text is from the brochure; the English version is a translation made for this app.</p>
+    </section>
+    <div class="toast" id="toast" hidden role="status"></div>
+    <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+    <dialog id="dlg" aria-labelledby="dlgTitle">
+      <h2 id="dlgTitle"></h2>
+      <p id="dlgText"></p>
+      <div class="dlgbtns">
+        <button type="button" class="btn" id="dlgCancel" data-i18n="cancel">Cancel</button>
+        <button type="button" class="btn primary" id="dlgOk"></button>
+      </div>
+    </dialog>
+  </main>
+
+  <nav class="tabs" id="tabs" data-i18n-aria="navLabel" aria-label="Main menu">
+    <button type="button" data-view="Map" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.400-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.400"/></svg><span data-i18n="tabMap">Map</span></button>
+    <button type="button" data-view="List"><span class="icowrap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.500" cy="6" r="1"/><circle cx="4.500" cy="12" r="1"/><circle cx="4.500" cy="18" r="1"/></svg><span class="tabcount" id="tabCount" aria-hidden="true" hidden></span></span><span data-i18n="tabList" id="tabListText">List</span></button>
+    <button type="button" data-view="Info"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.500" r=".6"/></svg><span data-i18n="tabInfo">Info</span></button>
+  </nav>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

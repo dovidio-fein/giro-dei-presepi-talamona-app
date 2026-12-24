@@ -1,0 +1,260 @@
+/* Giro dei Presepi Talamona: styles.
+   Colors come from the cover of the brochure "I Presepi delle Contrade": deep green, gold, and the red of "Natale Talamonese"
+   (the same as the page "Can you catch Santa?"). The app is one screen high: a green bar, the views, a tab bar; the map never scrolls the page.
+   Every color is a variable. The light set is first; the dark set (below it) is used when <html data-theme="dark"> (app.js sets it from the
+   phone's setting or the choice on the Info tab, and the head script sets it before the first paint). The map picture is colored in app.js (PAL). */
+:root{
+  color-scheme:light;
+  --ink:#1b2430; --muted:#4d5869; --card:#fffdf6; --line:#e2d6b4; --soft:#f5efdc;
+  --bar:#1f5d4c; --bar-ink:#fbf6e6;
+  --accent:#1f5d4c; --accent-dark:#164536;          /* the green of buttons that say yes (white text on it) */
+  --tab-on:#1f5d4c;
+  --red:#c4222e; --red-dark:#a11b26; --red-text:#c4222e;
+  --gold:#f0bd3f;
+  --focus:#1f56b3; --link:#1f56b3; --blue:#1f56b3;
+  --surface:#fff; --surface-hover:#f1efe8; --surface-line:#7b8494;     /* buttons, fields, cards on the card */
+  --overlay:rgba(255,253,246,.97);                  /* the cards and buttons that float on the map */
+  --row-hover:#faf5e4; --close-hover:#efe6c9;
+  --visit-bg:#eef7ee; --visit-line:#b7d8bb; --visit-fill:#2f7d4f; --visit-ring:#1f5d4c;
+  --ok-bg:#e3f1e5; --ok-line:#9cc9a3; --ok-ink:#1b5e20;
+  --no-bg:#eceae3; --no-line:#c9c5b4;
+  --dist:#1f4e9c;
+  --note-bg:#fff3cf; --note-line:#e0c46a;
+  --pill-line:#cdbf93; --photo-bg:#e9e3cf; --progress-bg:#e6dfc6;
+  --toast-bg:#1b2430; --toast-ink:#fff;
+  --update-bg:#f0bd3f; --update-ink:#2b2100;
+  --map-bg:#f1eee3; --halo:#f1eee3; --halo2:#f6f4ee; --scale-ink:#2b3442; --attr-bg:rgba(246,244,238,.8);
+  --star-stroke:#1f5d4c;
+  --label-river:#3f6f95; --label-place:#4a4f5a; --label-height:#6d5d34;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e8efe9; --muted:#aab7ae; --card:#141b18; --line:#34423b; --soft:#243029;
+  --bar:#123a2f; --bar-ink:#fbf6e6;
+  --accent:#2f7d4f; --accent-dark:#3a9460;
+  --tab-on:#8fd6a0;
+  --red:#c4222e; --red-dark:#d8353f; --red-text:#ff9ea3;
+  --focus:#8cbcff; --link:#8cbcff; --blue:#2f6fd6;
+  --surface:#222c27; --surface-hover:#2b3731; --surface-line:#6d7d74;
+  --overlay:rgba(24,32,28,.96);
+  --row-hover:#1d2823; --close-hover:#2b3731;
+  --visit-bg:#15301f; --visit-line:#2f5a3a; --visit-fill:#2f7d4f; --visit-ring:#8fd6a0;
+  --ok-bg:#173b24; --ok-line:#2f6b43; --ok-ink:#8fd6a0;
+  --no-bg:#2a322d; --no-line:#46544c;
+  --dist:#8db9ff;
+  --note-bg:#3a3114; --note-line:#7d6a24;
+  --pill-line:#55665c; --photo-bg:#1d2823; --progress-bg:#2a362f;
+  --toast-bg:#e8efe9; --toast-ink:#141b18;
+  --update-bg:#f0bd3f; --update-ink:#2b2100;
+  --map-bg:#1d2522; --halo:#1d2522; --halo2:#1d2522; --scale-ink:#dfe6e0; --attr-bg:rgba(20,27,24,.8);
+  --star-stroke:#f3ead0;
+  --label-river:#7fb3d9; --label-place:#d5dbd6; --label-height:#b3a679;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}                /* the hidden attribute always wins (a style such as .btn{display:inline-flex} must not show a hidden button) */
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(31,93,76,.22);overscroll-behavior:none}
+body{margin:0;overflow:hidden;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bar)}
+button,select{touch-action:manipulation;font:inherit}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@supports not selector(:focus-visible){:focus{outline:3px solid var(--focus);outline-offset:2px}}
+a{color:var(--link)}
+h2{font-size:21px;line-height:1.25;margin:0 0 6px}
+h3{font-size:17px;line-height:1.25;margin:18px 0 6px}
+p{margin:0 0 10px}
+.small{font-size:14px;color:var(--muted)}
+.unofficial{padding:10px 12px;background:var(--soft);border:1px solid var(--pill-line);border-radius:10px;font-weight:600}
+.hint{color:var(--muted)}
+
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--card);
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.bar{flex:none;display:flex;align-items:center;gap:10px;background:var(--bar);color:var(--bar-ink);
+  padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px 14px}
+.bar h1{flex:1;min-width:0;margin:0;font-size:18px;line-height:1.15;letter-spacing:-.005em}
+.langbox select{min-height:44px;font-size:16px;border-radius:9px;border:1px solid var(--surface-line);background:var(--surface);color:var(--ink);padding:0 8px}
+
+.updatebar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--update-bg);color:var(--update-ink);padding:6px 12px;font-weight:600}
+.updatebar .btn{background:#fff;color:#1b2430}
+.installbar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--soft);border-bottom:1px solid var(--pill-line);padding:6px 12px;font-size:14.5px}
+.installbar p{margin:0;flex:1 1 200px}
+.installbtns{display:flex;gap:8px}
+
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0}
+.view.scroll{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pad{max-width:720px;margin:0 auto;padding:16px 16px 28px}
+
+.btn{min-height:44px;padding:9px 16px;border-radius:9px;border:1px solid var(--surface-line);background:var(--surface);color:var(--ink);cursor:pointer;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:16px}
+@media (hover:hover){.btn:hover{background:var(--surface-hover)}}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:650;font-size:17px}
+@media (hover:hover){.btn.primary:hover{background:var(--red-dark)}}
+.btn.small{padding:6px 12px;font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px 16px;margin:16px 0}
+.card h3{margin-top:12px}
+.notice{margin:16px}
+#failBox{display:none}
+.broken #failBox{display:block}
+.broken .view,.broken .tabs{display:none}
+/* until the app has started, only the green bar shows (the tabs and buttons would do nothing yet, and the markup is in English); a note says it is loading */
+html.js:not(.ready) .view, html.js:not(.ready) .tabs{visibility:hidden}
+.loading{display:none;margin:28px 16px;font-size:18px;color:var(--muted);text-align:center}
+html[lang="it"] .loading [lang="en"], html[lang="en"] .loading [lang="it"]{display:none}
+html.js:not(.ready):not(.broken) .loading{display:block}
+#bg{fill:var(--map-bg)}
+
+/* ---- tab bar */
+.tabs{flex:none;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{flex:1;min-height:58px;background:none;border:0;border-top:3px solid transparent;color:var(--muted);font-weight:650;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 2px 2px}
+.tabs button[aria-current="page"]{color:var(--tab-on);border-top-color:var(--red)}
+.tabs button:focus-visible{outline-offset:-4px}
+.bar :focus-visible{outline-color:var(--bar-ink)}
+.icowrap{position:relative;display:inline-flex}
+.tabcount{position:absolute;left:100%;top:-6px;margin-left:-6px;min-width:20px;padding:0 5px;border-radius:999px;background:var(--visit-fill);color:#fff;font-size:12px;line-height:18px;font-weight:700;text-align:center;white-space:nowrap}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---- map */
+.mapbox{position:absolute;inset:0;overflow:hidden;background:var(--map-bg);touch-action:none;-webkit-user-select:none;user-select:none}
+.mapbox:focus-visible{outline:none}
+.mapbox::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none}
+.mapbox:focus-visible::after{outline:3px solid var(--focus);outline-offset:-3px}
+.mapbox.grabbing{cursor:grabbing}
+#map,#mapBack{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+#mapBack{pointer-events:none;will-change:transform}      /* its own layer: the map picture is drawn once, not on every frame of a move */
+.viewtools{position:absolute;left:8px;top:8px;z-index:2;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 16px)}
+.viewtools{pointer-events:none}                  /* only the buttons take clicks: a drag that starts in the empty space around them (or on the hint) moves the map */
+.viewtools .btn{pointer-events:auto;background:var(--overlay);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.maphint{flex:1 1 100%;margin:0;padding:6px 10px;background:var(--overlay);border:1px solid var(--surface-line);border-radius:10px;font-size:14px;line-height:1.3;box-shadow:0 2px 6px rgba(0,0,0,.25);pointer-events:none;align-self:flex-start;max-width:max-content}
+.mapzoom{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;flex-direction:column;gap:8px}
+.zbtn{width:44px;height:44px;padding:0;border-radius:50%;border:2px solid var(--surface-line);background:var(--overlay);color:var(--ink);font:600 26px/1 system-ui,Arial,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+@media (hover:hover){.zbtn:hover{background:var(--surface)}}
+.mapattr{position:absolute;left:6px;bottom:3px;margin:0;z-index:1;font-size:12px;line-height:1.2;color:var(--scale-ink);background:var(--attr-bg);padding:1px 4px;border-radius:4px;pointer-events:none}
+
+.pickmenu{position:absolute;z-index:3;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--card);border:2px solid var(--gold);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.3);max-width:calc(100% - 12px);max-height:calc(100% - 12px);overflow:auto}
+.pickmenu .pmhead{margin:0 0 2px;font-size:14px;font-weight:650;color:var(--muted)}
+.pickmenu .btn{justify-content:flex-start;gap:8px;text-align:left}
+.pickmenu .pnum{width:28px;height:28px;font-size:13px}
+@media (max-height:480px) and (orientation:landscape){
+  .bar{padding-top:calc(2px + env(safe-area-inset-top,0px));padding-bottom:2px}
+  .bar h1{font-size:16px}
+  .tabs button{min-height:46px;flex-direction:row;gap:8px;font-size:14px;border-top-width:3px}
+  .installbar{flex-wrap:nowrap;padding:2px 10px;font-size:13px;gap:8px}
+  .installbar p{flex:1 1 auto}
+}
+/* where you are */
+#you .acc{fill:rgba(31,86,179,.14);stroke:rgba(31,86,179,.45);stroke-width:1}
+#you .ring{fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+#you .dot{fill:#1f56b3}
+.locbox{position:absolute;left:8px;bottom:26px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100% - 68px)}
+.locbox[data-state="far"] #locBtn{display:none}
+.locbtn{background:var(--overlay);box-shadow:0 2px 6px rgba(0,0,0,.3);border:2px solid var(--surface-line);font-weight:650}
+.locbtn .ico{width:22px;height:22px}
+.locbtn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.locbtn[aria-disabled="true"]{opacity:.7;cursor:default}
+.locrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.locstop{padding:9px 14px}
+.locstatus{display:flex;gap:10px;align-items:center;background:var(--overlay);border:1px solid var(--surface-line);border-radius:12px;padding:8px 12px;box-shadow:0 2px 6px rgba(0,0,0,.3);font-size:14px;line-height:1.35}
+.locstatus p{margin:0}
+#locAcc{color:var(--muted);white-space:nowrap}
+.pin{cursor:pointer;outline:none}
+.pin .star{fill:var(--gold);stroke:var(--star-stroke);stroke-width:2;stroke-linejoin:round}
+.pin text.id{font:700 13px system-ui,Arial,sans-serif;fill:#1b2430;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin .vbadge{display:none}
+.pin .vbadge circle{fill:#1b5e20;stroke:#fff;stroke-width:1.5}
+.pin.visited .vbadge{display:block}
+.pin.visited .star{fill:var(--visit-fill);stroke:#fff}
+:root[data-theme="dark"] .pin.visited .star{stroke:#f3ead0}
+.pin.visited text.id{fill:#fff}
+.pin .sel{fill:none;stroke:var(--blue);stroke-width:3;display:none}
+:root[data-theme="dark"] .pin .sel{stroke:#8cbcff}
+.pin.open .sel,.pin:focus-visible .sel{display:block}
+.maplabel{font:italic 12px system-ui,Arial,sans-serif;fill:var(--label-river);paint-order:stroke;stroke:var(--halo);stroke-width:3px;text-anchor:middle;pointer-events:none}
+.maplabel.place{font:700 13px system-ui,Arial,sans-serif;fill:var(--label-place);font-style:normal;letter-spacing:.04em;text-transform:uppercase}
+.maplabel.height{font:10px system-ui,Arial,sans-serif;fill:var(--label-height);font-style:normal;stroke-width:2.5px}
+.scalebar text{font:12px system-ui,Arial,sans-serif;fill:var(--scale-ink);paint-order:stroke;stroke:var(--halo2);stroke-width:3px;text-anchor:middle}
+.scalebar path{fill:none;stroke:var(--scale-ink);stroke-width:2}
+
+/* ---- the list of presepi */
+.plist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.prow{width:100%;min-height:64px;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+@media (hover:hover){.prow:hover{background:var(--row-hover)}}
+.listtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 4px}
+.seg{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.edition{margin:8px 0;padding:10px 12px;background:var(--note-bg);border:1px solid var(--note-line);border-radius:10px;font-weight:600}
+.progressbox{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 4px}
+.progresstext{margin:0;font-weight:650;flex:1 1 100%}
+#progressBar{flex:1 1 140px;min-width:120px;height:14px;border-radius:7px;appearance:none;-webkit-appearance:none;border:1px solid var(--surface-line);background:var(--progress-bg);overflow:hidden}
+#progressBar::-webkit-progress-bar{background:var(--progress-bg)}
+#progressBar::-webkit-progress-value{background:var(--visit-fill)}
+#progressBar::-moz-progress-bar{background:var(--visit-fill)}
+.prow.visited{background:var(--visit-bg);border-color:var(--visit-line)}
+.prow.visited .pnum{background:var(--visit-fill);color:#fff;border-color:var(--visit-ring)}
+.pnum{position:relative}
+.prow.visited .pnum::after{content:"✓";content:"✓" / "";position:absolute;right:-5px;top:-5px;width:18px;height:18px;border-radius:50%;background:#1b5e20;border:1.5px solid #fff;color:#fff;font-size:11px;line-height:15px;text-align:center;font-weight:700}   /* (drawn by the style, so that the number stays the only text of the circle) */
+.pnum{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);border:2px solid var(--star-stroke);color:#1b2430;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.ptext{flex:1;min-width:0;display:flex;flex-direction:column}
+.pname{font-weight:650}
+.paddr{font-size:14px;color:var(--muted)}
+.pright{flex:none;max-width:38%;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+.nw{white-space:nowrap}
+.pstat{font-size:14px;color:var(--muted)}
+.pstat.open{color:var(--ok-ink);font-weight:600}
+.pnow{font-size:14px;font-weight:700;padding:1px 9px;border-radius:999px}
+.pnow.yes,.status.now.yes{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink)}
+.pnow.no,.status.now.no{background:var(--no-bg);border-color:var(--no-line);color:var(--muted)}
+.pdist{font-size:14px;font-weight:650;color:var(--dist)}
+.distline{margin:0 0 8px;font-weight:650;color:var(--dist)}
+
+/* ---- the presepe card: a sheet at the bottom of the screen (a side panel on a wide screen) */
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:62%;overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.28);padding:14px 16px 18px;z-index:5}
+.sheet:focus{outline:none}
+.sheet h2{margin:0 44px 2px 0}
+.sheet .sheetclose{margin:-8px -10px -36px auto}
+.sheet .num{margin:0;font-size:13px;font-weight:700;color:var(--red-text);text-transform:uppercase;letter-spacing:.05em}
+.sheet .addr{margin:0 0 8px;color:var(--muted)}
+.sheetclose{position:sticky;top:4px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}   /* it stays at the top of the card while the story scrolls */
+@media (hover:hover){.sheetclose:hover{background:var(--close-hover)}}
+.btn.visit{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650}
+@media (hover:hover){.btn.visit:hover{background:var(--accent-dark)}}
+.btn.visit.done{background:var(--surface);color:var(--ok-ink);border-color:var(--visit-fill)}
+@media (hover:hover){.btn.visit.done:hover{background:var(--visit-bg)}}
+.btn.visit .ico{width:20px;height:20px;stroke-width:3}
+dialog{border:0;border-radius:14px;padding:18px;max-width:min(420px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.45);color:var(--ink);background:var(--card)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin:0 0 8px}
+.dlgbtns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.status{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--pill-line);font-size:14px;font-weight:600}
+.status.open{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink)}
+.photo{margin:8px 0 12px}
+.photo img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;border-radius:10px;background:var(--photo-bg)}
+.photo img.wait{visibility:hidden}        /* the old photo is not shown under the new title while the new one loads */
+.photo figcaption{font-size:14px;color:var(--muted);margin-top:4px}
+.story{white-space:pre-line;margin-bottom:8px}
+.sheetbtns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+/* a wide screen, or a phone turned sideways: the card becomes a panel at the right, and the zoom buttons move out from under it */
+@media (min-width:860px), (orientation:landscape) and (max-height:520px) and (min-width:560px){
+  .sheet{left:auto;right:8px;top:8px;bottom:8px;width:min(400px,46%);max-height:none;border-radius:16px}
+  .sheetopen .mapzoom{right:calc(min(400px,46%) + 16px)}
+}
+
+.toast{position:absolute;left:12px;right:12px;bottom:14px;z-index:8;pointer-events:none;background:var(--toast-bg);color:var(--toast-ink);border-radius:12px;padding:12px 16px;box-shadow:0 6px 20px rgba(0,0,0,.35);text-align:center}
+
+/* ---- the Info tab */
+.steps{padding-left:24px;margin:8px 0 12px}
+.steps li{margin:8px 0}
+.shareico{width:20px;height:20px;vertical-align:-5px}
+.credit{margin-top:28px;font-size:14px;color:var(--muted)}
+.credit hr{border:0;border-top:1px solid var(--line);margin:0 0 10px}
+.credit .version{font-size:13px;margin:0}
+
+@media (forced-colors:active){
+  [aria-pressed="true"]{outline:3px solid Highlight;outline-offset:-3px}
+  .tabs button[aria-current="page"]{border-top-color:Highlight;border-top-width:5px;outline:2px solid Highlight;outline-offset:-4px}
+  #progressBar{border-color:CanvasText;forced-color-adjust:none;background:Canvas}
+  #progressBar::-webkit-progress-bar{background:Canvas}
+  #progressBar::-webkit-progress-value{background:Highlight}
+  #progressBar::-moz-progress-bar{background:Highlight}
+  .prow.visited{border-width:3px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important;animation:none !important}}
