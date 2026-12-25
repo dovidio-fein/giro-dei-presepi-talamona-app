@@ -97,11 +97,7 @@
   </div>
 
   <div class="installbar" id="installBar" hidden>
-    <p id="installBarText"></p>
-    <div class="installbtns">
-      <button type="button" class="btn small visit" id="installBarGo"></button>
-      <button type="button" class="btn small" id="installBarNo" data-i18n="notNow">Not now</button>
-    </div>
+    <button type="button" class="btn primary installgo" id="installBarGo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span id="installBarText" data-i18n="installBarBtn">Add the app to your home screen</span></button>
   </div>
 
   <main id="main">
@@ -181,6 +177,12 @@
       </div>
     </section>
 
+    <section class="view" id="viewGame" hidden aria-labelledby="gameHeading">
+      <h2 class="sr-only" id="gameHeading" tabindex="-1" data-i18n="gameHeading">Can you catch Santa?</h2>
+      <p class="gameload" id="gameLoad" data-i18n="gameLoading">Loading the game…</p>
+      <iframe id="gameFrame" title="Can you catch Santa?" data-i18n-title="gameHeading" src="about:blank"></iframe>
+    </section>
+
     <section class="view scroll" id="viewInfo" hidden aria-labelledby="infoHeading">
       <div class="pad">
         <h2 id="infoHeading" tabindex="-1" data-i18n="infoTitle">About this app</h2>
@@ -198,7 +200,7 @@
           <li data-i18n="iosStep3">Press “Add”. The app appears on your home screen.</li>
         </ol>
         <p id="installIosNote" hidden data-i18n="iosNote">Install the app first, then mark the presepi you visit: that keeps your marks safe.</p>
-        <p id="installGeneric" hidden data-i18n="installGeneric">Open your browser’s menu and choose “Install app” or “Add to Home screen”.</p>
+        <p id="installGeneric" hidden data-i18n="installGeneric">Open your browser’s menu (the three dots or three lines) and choose “Install app” or “Add to Home screen”. In Samsung Internet: menu, then “Add page to”, then “Home screen”.</p>
         <h3 data-i18n="themeTitle">Appearance</h3>
         <div class="seg" id="themeBox" role="group" data-i18n-aria="themeTitle" aria-label="Appearance">
           <button type="button" class="btn small" data-mode="auto" aria-pressed="true" data-i18n="themeAuto">Automatic</button>
@@ -208,12 +210,6 @@
         <p class="small" data-i18n="themeNote">Automatic follows your phone’s setting.</p>
         <h3 data-i18n="privacyTitle">Your privacy</h3>
         <p data-i18n="privacyText">Your position stays on your phone: the app does not send it to anyone and does not save it. The only things it keeps, on your phone only, are your settings (such as the language) and the presepi you mark as visited. When you press Directions, the destination (a presepe) is handed to your phone’s maps app (Apple Maps or Google Maps). No account is needed.</p>
-        <div class="card">
-          <h3 data-i18n="gameTitle">Can you catch Santa?</h3>
-          <p data-i18n="gameText">A short game about the shortest round trip through the 15 presepi. It opens in a new tab.</p>
-          <a class="btn primary" id="gameLink" href="https://dovidio-fein.github.io/giro-dei-presepi-talamona/" target="_blank" rel="noopener" data-i18n="gameBtn">Play the game</a>
-          <p class="small" id="needsNet" hidden data-i18n="needsNet">This needs an internet connection.</p>
-        </div>
         <h3 data-i18n="creditsTitle">Credits</h3>
         <p class="small" data-i18n="dataCredit">Map data © OpenStreetMap contributors (ODbL). Heights: EU-DEM v1.1, Copernicus program. The list of presepi, the descriptions, and the photos come from the brochure “I Presepi delle Contrade” (37th edition, 19 December 2026 to 6 January 2027, Pro Loco Talamona); this app is not an official publication and the English text is a translation.</p>
         <footer class="credit">
@@ -256,6 +252,7 @@
   <nav class="tabs" id="tabs" data-i18n-aria="navLabel" aria-label="Main menu">
     <button type="button" data-view="Map" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.400-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.400"/></svg><span data-i18n="tabMap">Map</span></button>
     <button type="button" data-view="List"><span class="icowrap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.500" cy="6" r="1"/><circle cx="4.500" cy="12" r="1"/><circle cx="4.500" cy="18" r="1"/></svg><span class="tabcount" id="tabCount" aria-hidden="true" hidden></span></span><span data-i18n="tabList" id="tabListText">List</span></button>
+    <button type="button" data-view="Game"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg><span data-i18n="tabGame">Game</span></button>
     <button type="button" data-view="Info"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.500" r=".6"/></svg><span data-i18n="tabInfo">Info</span></button>
   </nav>
 </div>

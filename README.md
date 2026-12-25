@@ -1,8 +1,8 @@
 # Giro dei Presepi Talamona
 
-**Italiano.** App web gratuita per visitare i 15 presepi della rassegna «I Presepi delle Contrade» a Talamona: mappa e storie. Si può installare sul telefono ("Aggiungi alla schermata Home") e funziona anche senza connessione. Non è una pubblicazione ufficiale.
+**Italiano.** App web gratuita per visitare i 15 presepi della rassegna «I Presepi delle Contrade» a Talamona: mappa, storie e un breve gioco. Si può installare sul telefono ("Aggiungi alla schermata Home") e funziona anche senza connessione. Non è una pubblicazione ufficiale.
 
-**English.** A free web app for visiting the 15 presepi (nativity scenes) of "I Presepi delle Contrade" in Talamona: map and stories. It can be installed on a phone ("Add to Home Screen") and works offline. It is not an official publication.
+**English.** A free web app for visiting the 15 presepi (nativity scenes) of "I Presepi delle Contrade" in Talamona: map, stories, and a short game. It can be installed on a phone ("Add to Home Screen") and works offline. It is not an official publication.
 
 Made by Dovid Fein and Manuela Barbieri.
 

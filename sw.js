@@ -3,7 +3,7 @@
    whenever anything else changes, the browser notices the new version, saves it next to the old one, and the app offers an "Update" button.
    Rules: only this app's own files, only GET; files come from the saved copy first (so the app opens with no signal); nothing else is touched. */
 'use strict';
-const VERSION = '447596f087';
+const VERSION = 'a6d8c930ce';
 const CACHE = 'gdp-' + VERSION;
 const FILES = [
  "./",
@@ -11,6 +11,7 @@ const FILES = [
  "app.css",
  "app.js",
  "data.js",
+ "game.html",
  "manifest.webmanifest",
  "icons/apple-touch-icon.png",
  "icons/favicon-32.png",
